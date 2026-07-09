@@ -1,0 +1,115 @@
+<Window x:Class="WebMonitor.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WebMonitor.Gui"
+        mc:Ignorable="d"
+        Title="WebMonitor" Height="520" Width="560">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="140"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel>
+            <TextBlock Text="WebMonitor Settings" FontSize="18" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+            <TextBlock x:Name="ServerStatusText" Text="Server: Stopped" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ScrollViewer Grid.Row="1" Margin="0,14,0,10" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Port"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Port}" Margin="0,2,0,8"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Target FPS"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding TargetFps}" Margin="0,2,0,8"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="JPEG Quality (1-100)"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding JpegQuality}" Margin="0,2,0,8"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Monitor"/>
+                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,2,0,8">
+                    <ComboBox Width="300"
+                              ItemsSource="{Binding Screens}"
+                              SelectedValuePath="Index"
+                              DisplayMemberPath="Display"
+                              SelectedValue="{Binding MonitorIndex}" />
+                    <Button Width="80" Margin="10,0,0,0" Content="Refresh" Click="RefreshScreens_Click"/>
+                </StackPanel>
+
+                <CheckBox Grid.Row="4" Grid.Column="1"
+                          Content="Use connected client native resolution automatically"
+                          IsChecked="{Binding UseClientNativeResolution}"
+                          Margin="0,2,0,8"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="Target Width (manual mode)"/>
+                <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding TargetWidth}" Margin="0,2,0,8"/>
+
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="Target Height (manual mode)"/>
+                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding TargetHeight}" Margin="0,2,0,8"/>
+
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="mDNS Instance Name"/>
+                <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding MdnsInstanceName}" Margin="0,2,0,8"/>
+
+                <CheckBox Grid.Row="8" Grid.Column="1" Content="Enable mDNS" IsChecked="{Binding EnableMdns}" Margin="0,2,0,8"/>
+                <CheckBox Grid.Row="9" Grid.Column="1" Content="Enable Input" IsChecked="{Binding EnableInput}" Margin="0,2,0,0"/>
+
+                <TextBlock Grid.Row="10" Grid.Column="0" Text="Virtual Display Driver"/>
+                <StackPanel Grid.Row="10" Grid.Column="1" Margin="0,2,0,8">
+                    <CheckBox Content="Enable/Disable display adapter on Start/Stop"
+                              IsChecked="{Binding ToggleVirtualDisplayDevice}" />
+                    <CheckBox Content="Show all display adapters (unsafe)"
+                              IsChecked="{Binding ShowAllDisplayDrivers}" Margin="0,6,0,0"/>
+                    <ComboBox Margin="0,6,0,0"
+                              ItemsSource="{Binding DisplayDevices}"
+                              SelectedValuePath="InstanceId"
+                              DisplayMemberPath="Display"
+                              SelectedValue="{Binding VirtualDisplayDeviceInstanceId}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Width="80" Content="Refresh" Click="RefreshDevices_Click"/>
+                        <Button Width="80" Margin="10,0,0,0" Content="Enable" Click="EnableDevice_Click"/>
+                        <Button Width="80" Margin="10,0,0,0" Content="Disable" Click="DisableDevice_Click"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Grid.Row="11" Grid.Column="0" Text="Config Path"/>
+                <TextBox Grid.Row="11" Grid.Column="1" Text="{Binding ConfigPath}" IsReadOnly="True" Margin="0,2,0,8"/>
+
+                <TextBlock Grid.Row="12" Grid.Column="0" Text="Stream URL"/>
+                <TextBox Grid.Row="12" Grid.Column="1" Text="{Binding StreamUrl}" IsReadOnly="True" Margin="0,2,0,0"/>
+            </Grid>
+        </ScrollViewer>
+
+        <TextBox Grid.Row="2" x:Name="LogTextBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Width="90" Margin="0,0,10,0" Content="Save" Click="Save_Click"/>
+            <Button Width="120" Margin="0,0,10,0" x:Name="StartServerButton" Content="Start Server" Click="StartServer_Click"/>
+            <Button Width="120" Margin="0,0,10,0" x:Name="StopServerButton" Content="Stop Server" Click="StopServer_Click"/>
+            <Button Width="120" Content="Open Stream" Click="OpenStream_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

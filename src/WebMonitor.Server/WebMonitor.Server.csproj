@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <Content Remove="dist\**" />
+    <Content Remove="temp-*.json" />
+    <None Remove="dist\**" />
+    <None Remove="temp-*.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebMonitor.Core\WebMonitor.Core.csproj" />
+    <ProjectReference Include="..\WebMonitor.Capture\WebMonitor.Capture.csproj" />
+    <ProjectReference Include="..\WebMonitor.Input\WebMonitor.Input.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,38 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "local.webmonitor.tabletmodern"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "local.webmonitor.tabletmodern"
+        minSdkVersion 28
+        targetSdkVersion 34
+        versionCode 2
+        versionName "1.0-modern"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation "com.squareup.okhttp3:okhttp:3.12.13"
+}

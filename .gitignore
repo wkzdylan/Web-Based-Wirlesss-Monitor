@@ -1,0 +1,27 @@
+# Build outputs
+bin/
+obj/
+dist/
+build/
+target/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+
+# Android / Gradle
+.gradle/
+local.properties
+
+# Debug / logs
+.dbg/
+*.log
+
+# User-specific temp configs
+temp-*.json
+dev-config.json
+
+# OS noise
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,16 @@
+{
+  "port": 8080,
+  "targetFps": 25,
+  "jpegQuality": 50,
+  "monitorIndex": 0,
+  "useClientNativeResolution": true,
+  "targetWidth": null,
+  "targetHeight": null,
+  "mdnsInstanceName": "WebMonitor",
+  "enableMdns": true,
+  "enableMjpegs": true,
+  "enableWebSocketFrames": true,
+  "enableInput": true,
+  "toggleVirtualDisplayDevice": false,
+  "virtualDisplayDeviceInstanceId": null
+}
